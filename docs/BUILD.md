@@ -108,7 +108,7 @@ aarch64-linux-gnu-strip --strip-debug linux-apfs-rw/apfs.ko
 
 改内核或驱动时，不必每次写启动分区：`fastboot boot first-start/boot-名字.img` 只在内存里运行。它要求平板上已经有一份系统。两种情况：
 
-- 用安装程序装好的平板：数据卷和安装时的账户文件对应，另做的启动镜像认不出原来的数据，会当成空的。**现在还不能这样混用。**
+- 用安装程序装好的平板：数据卷和安装时的账户文件对应，另做的启动镜像认不出原来的数据。**不能直接混用**，要先[读回平板上的数据种子](SEED-READBACK.md)，用它来构建。
 - 全部从 Mac 装：`fastboot flash userdata first-start/userdata-root.simg` 把系统写进 `userdata`（清空平板），用加了 `data-reset=1` 的镜像启动**一次**，之后用不加它的。`seed-backup/` 一直留着，换一份就等于重装。
 
 启动日志经 USB 传到 Mac：
@@ -142,15 +142,29 @@ LIUQIN_RAM_GB=8 scripts/build-mac.sh pack 0.1.5
 
 第二条把 8 GB 版本作为和 12 GB 版本的差别存进 `pack/0.1.5/memory-8/`，安装包大约多几 MB。只做第一条也可以，8 GB 的平板会看到“没有适合这台平板的版本”。支持哪些机型写在 `installer.json` 的 `models` 里，平板检查更新时先看它再下载。
 
-`LIUQIN_RAM_GB=8` 也能用在 `boot` 和 `system` 前面，做从 Mac 启动用的 8 GB + 128 GB 天马屏镜像；`scripts/package.sh` 的 `--ram 8gb` 是同一件事。它在 `build/liuqin-device-8gb` 生成一个临时设备目录，合并 `variants/8gb.toml`（`touch-fw=1`、128 GB `userdata`、`data_gib=80`、4 GiB owned window）和 `variants/8gb/MemoryMapLib.c`，默认文件不变。
+`LIUQIN_RAM_GB=8` 也能用在 `boot` 和 `system` 前面，做从 Mac 启动用的 8 GB + 128 GB 天马屏镜像；`scripts/package.sh` 的 `--ram 8gb` 是同一件事。它在 `build/liuqin-device-8gb` 生成一个临时设备目录，合并 `variants/8gb.toml`（`touch-fw=1`、128 GB `userdata`、`data_gib=80`、4 GiB owned window）和 `variants/8gb/MemoryMapLib.c`，默认文件不变。对应的检查用同一个环境变量：`LIUQIN_RAM_GB=8 python3 scripts/check-low-memory.py`。
 
-8 GB 的初始内存表来自 [#6](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/pull/6)，跟着一台 8 GB 平板的 Bootloader 给出的内存节点走；[#10](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/pull/10) 的另一份没有采用。天马屏在安装时换固件的做法来自 [#8](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/pull/8)。这些都没有在项目自己的平板上试过。
+8 GB 的内存表来自 [#6](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/pull/6)，跟着一台 8 GB 平板的 Bootloader 给出的内存节点走；[#10](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/pull/10) 的另一份没有采用。天马屏在安装时换固件的做法来自 [#8](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/pull/8)。这些都没有在项目自己的平板上试过。
 
-8 GB 各种屏幕和存储容量共用一份内存表。在原有 8 MiB 预留之外，再保留 `[0x837C00000, 0x83AF00000)` 和 `[0x83B500000, 0x83D300000)`，少交给系统 81 MiB。一台 8 GB + 128 GB 华星屏平板在第一段的 `0x839700000` 发生异常，见[社区实测](../reports/ram-starts.md#8-gb-华星屏社区实测)。`scripts/check-liuqin.py` 检查从 `0x837400000` 到 `0x840000000`（不含）的完整 140 MiB 保留区，覆盖上述两段和原有预留。12 GB 的内存表不变。
+8 GB 各种屏幕和存储容量共用一份内存表。在原有 8 MiB 预留之外，再保留 `[0x837C00000, 0x83AF00000)` 和 `[0x83B500000, 0x83D300000)`，少交给系统 81 MiB。一台 8 GB + 128 GB 华星屏平板在第一段的 `0x839700000` 发生异常，见[社区实测](../reports/ram-starts.md#8-gb-华星屏社区实测)。两段都要留：[#20](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/pull/20) 里读出的同一台平板的内存节点缺 `[0x839700000, 0x839D00000)` 和 `[0x83BB00000, 0x840000000)`，后一处从第二段中间开始。一台 8 GB + 128 GB 天马屏平板（HyperOS 3.0.7）的内存节点和它完全一样。Bootloader 不报的位置每个系统版本不同，所以从 `0x837400000` 到 `0x840000000` 整段都不用。`scripts/check-liuqin.py` 会检查这 140 MiB 是否全部保留。12 GB 的内存表不变。
 
-**本分支所有 8 GB 构建均使用实验布局。** 低于 4 GiB 的五段合计 1,055 MiB，涉及原 PIL、OEM VM 和 MTE 预留。仅在上述一台华星屏平板上验证过启动。尚未排除固件或 DMA 占用，冲突可能造成崩溃或数据损坏。不要据此推断其他屏幕或容量也安全。
+### 8 GB 低位内存试验
 
-在源码根目录运行 `LIUQIN_RAM_GB=8 python3 scripts/check-low-memory.py`，检查原始描述符边界、扣除板级预留后的范围和驱动源码中的固定地址。用 `LIUQIN_RAM_GB=12` 复查默认表，应为 1,129 MiB。静态检查无法判定运行时内存归属。
+普通 8 GB 构建不交出 4 GiB 以下的页。仅为复现[一台 8 GB + 128 GB 华星屏平板的试验](../reports/ram-starts.md#低位内存试验)，可在**独立、干净的工作树**里应用下面的补丁。不要用于发布包。救援 Linux 把原 OEM VM、MTE 两段标为 `no-map`，原 PIL 的部分区域也可能仍有固件或 DMA 使用。即使能进桌面也可能损坏数据。
+
+```sh
+set -e
+python3 scripts/test-low-memory.py  # 在未打补丁的源码里测试两种布局和撤销
+git worktree add --detach ../liuqin-low-ddr HEAD
+cd ../liuqin-low-ddr
+LIUQIN_RAM_GB=8 python3 scripts/check-low-memory.py  # 默认 0 MiB
+git apply --check variants/8gb/experimental-low-ddr.patch && git apply variants/8gb/experimental-low-ddr.patch
+LIUQIN_RAM_GB=8 python3 scripts/check-low-memory.py --experimental-8gb  # 1,055 MiB
+```
+
+补丁把五段标为可用，并把高位的五个保留项合成一项，保护范围不变。检查会核对描述符、板级排除后的范围和驱动里的固定地址。1,055 MiB 是 67,520 个 16 KiB 低位页，不是系统内存净增量。补丁不选择屏幕或存储型号；直接构建的 8 GB 镜像仍按天马屏配置，不能当作华星屏镜像。
+
+补丁会影响这份工作树之后的所有 8 GB 构建。回到未打补丁的原工作树重新构建即可恢复默认布局，不要复用试验固件或打包目录。也可在试验工作树里用 `git apply -R variants/8gb/experimental-low-ddr.patch` 撤销，再检查默认值。
 
 ## 默认配置
 

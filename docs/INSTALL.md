@@ -14,7 +14,7 @@
 | 项目 | 要求 |
 | --- | --- |
 | 型号 | 小米平板 6 Pro，`liuqin`，23046RP50C。平板 6、6 Max、6S Pro 都不行 |
-| 内存 | **12 GB**。8 GB 是社区适配，安装包里带了 8 GB 版本才能装 |
+| 内存 | **12 GB**。8 GB 是社区适配，安装包里带了 8 GB 版本才能装。**8 GB 的要用 0.3.0 或更新的安装包**：到 0.2.6 为止，装好后可能卡在苹果标志，华星屏和天马屏都有，见[首页的支持的机型](../README.md#支持的机型) |
 | 存储 | 128 GB 以上。256 GB 的试过；别的容量是社区适配，只在虚拟机里试过分区 |
 | 屏幕 | 华星屏（`m81_42_02_0b`）。天马屏（`m81_36_02_0a`）是社区适配 |
 | Bootloader | 已解锁。解锁本身也会清空平板，方法见小米官方说明 |
@@ -34,7 +34,7 @@
 - 任何一台能运行 `fastboot` 的电脑：Windows、macOS 或 Linux。程序在 Google 的 [Platform-Tools](https://developer.android.com/tools/releases/platform-tools) 里，解压就能用
 - 一根能传数据的 USB-C 线
 - 能上网的 Wi‑Fi（无密码、WPA2 或 WPA3 个人网络）。平板从 Apple 的服务器（`updates.cdn-apple.com`、`wkms-public.apple.com`）下载约 14 GB
-- 安装包 [`installer.img`](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/latest/download/installer.img)，约 104 MB，在本仓库的[最新 Release](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/latest) 里。文件名里多出 `(1)` 之类的，改回 `installer.img`
+- 安装包 [`installer.img`](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/latest/download/installer.img)，约 110 MB，在本仓库的[最新 Release](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/latest) 里。文件名里多出 `(1)` 之类的，改回 `installer.img`
 - 对应机型的小米线刷包，留着当退路
 
 ## 安装
@@ -221,7 +221,8 @@ fastboot boot installer.img
 | 在选择页选安卓 | **在平板上通过**：第一次进 recovery，清除数据以后进了原来的系统；再回 macOS，数据都在 |
 | 不用电脑，在平板上从 GitHub 更新 | **在平板上通过**（0.1.5） |
 | 从 MiPadTools 重启进更新页；恢复安卓 | 虚拟机里通过，平板上还没有试 |
-| 检测机型：拒绝没有对应版本的平板，天马屏和 8 GB 内存的安装与更新 | 虚拟机和自动测试里通过，平板上还没有试 |
+| 检测机型：拒绝没有对应版本的平板 | 虚拟机和自动测试里通过，平板上还没有试 |
+| 8 GB 内存和天马屏的安装与更新 | **在别人的平板上通过**：一台 8 GB + 128 GB 天马屏，从 0.1.20 用电脑更新到 0.3.0。8 GB 华星屏还没有试过 0.3.0 |
 | 安装时自己设置账户、语言和地区；0 GB 只装 macOS | 贡献者 [@Dimerry](https://github.com/Dimerry) 在自己的 8 GB + 128 GB 天马屏平板上通过；项目自己的平板上还没有试，虚拟机里通过 |
 | 只装 macOS 以后把空间还给安卓 | 虚拟机里通过，平板上还没有试 |
 | macOS 本身 | 从电脑临时启动过 35 次，见[首页的支持状态](../README.md#支持状态) |

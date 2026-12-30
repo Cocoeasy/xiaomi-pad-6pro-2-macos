@@ -2,13 +2,13 @@
 
 # 小米平板 6 pro运行原生macOS
 
-小米平板 6 Pro（`liuqin`，骁龙 8+ Gen 1）直接运行 macOS 27，支持触屏、弹出式屏幕键盘和键盘保护套。
+小米平板 6 Pro（`liuqin`，骁龙 8+ Gen 1）直接运行 macOS 27，支持触屏、弹出式屏幕键盘、键盘保护套和快充，可以登录 Apple 账户。
 
 不是虚拟机、远程桌面或模拟器：macOS 的内核直接运行在平板上。
 
-![macOS](https://img.shields.io/badge/macOS-27.3_beta-lightgrey) ![设备](https://img.shields.io/badge/liuqin-12_GB_%2B_256_GB-orange) [![许可](https://img.shields.io/badge/license-BSD--2--Clause--Patent-blue)](LICENSE)
+[![最新版本](https://img.shields.io/github/v/release/fangjiejiee/xiaomi-pad-6pro-2-macos?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC)](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/latest) ![macOS](https://img.shields.io/badge/macOS-27.3_beta-lightgrey) ![设备](https://img.shields.io/badge/liuqin-12_GB_%2B_256_GB-orange) [![许可](https://img.shields.io/badge/license-BSD--2--Clause--Patent-blue)](LICENSE)
 
-[支持状态](#支持状态) · [支持的机型](#支持的机型) · [安装](#安装) · [关于 Mac & Android 双系统](#关于-mac--android-双系统) · [关于更新](#关于更新) · [赞助](#赞助) · [更新历史](#更新历史) · [鸣谢](#鸣谢)
+[支持状态](#支持状态) · [已知问题](#已知问题) · [支持的机型](#支持的机型) · [安装](#安装) · [关于 Mac & Android 双系统](#关于-mac--android-双系统) · [关于更新](#关于更新) · [赞助](#赞助) · [更新历史](#更新历史) · [鸣谢](#鸣谢)
 
 </div>
 
@@ -16,20 +16,20 @@
 
 ✅ 支持　🟡 部分支持　❌ 暂不支持
 
-以下都来自同一台平板（12 GB + 256 GB，华星屏），先从电脑临时启动过 35 次，再用安装包装好、自己开机。别的内存、容量和屏幕见[支持的机型](#支持的机型)。记录在 [reports/ram-starts.md](reports/ram-starts.md) 和 [reports/installer-runs.md](reports/installer-runs.md)。
+以下写的是 0.2.6，都来自同一台平板（12 GB + 256 GB，华星屏）：先从电脑临时启动过 35 次，再用安装包装好、自己开机，之后一路更新上来。0.3.0 的内核和它完全相同，只改了 8 GB 的内存表，也在这台平板上更新并进了桌面。别的内存、容量和屏幕见[支持的机型](#支持的机型)。记录在 [reports/ram-starts.md](reports/ram-starts.md) 和 [reports/installer-runs.md](reports/installer-runs.md)。
 
 ### 系统与性能
 
 | 状态 | 功能 | 说明 |
 | :---: | --- | --- |
-| ✅ | 系统 | macOS 27.3 测试版（26C5035r），开机自动登录到桌面；只能运行 arm64 应用 |
+| ✅ | 系统 | macOS 27.3 测试版（26C5035r），开机自动登录到桌面，只有桌面，不再打开上次的访达窗口；只能运行 arm64 应用 |
 | ✅ | 处理器与内存 | 八核全部启用；12 GB 机型可用 10.98 GiB |
 | ✅ | 存储 | 装在内置存储里，文件和设置在重启后保留。安装程序会给 macOS 单独分一个区，安卓留多少自己选 |
-| ✅ | 状态栏 | MiPadTools：菜单栏显示处理器、内存、网速和整机功耗，点开是详细面板；随镜像自带，登录后自动打开。从 0.2.6 起，面板可以点右上角的叉或面板外面收起，有新版本时图标前面会多一个绿色标记（标记还没有在平板上试过） |
-| ✅ | 安装与开机 | 安装在平板上完成，装好以后不用电脑就能开机进 macOS。输完密码约 6 秒进桌面，之后约一分钟里各个程序陆续启动，会慢一些 |
+| ✅ | 状态栏 | MiPadTools：菜单栏显示处理器、内存、网速和整机功耗，点开是详细面板；随镜像自带，登录后自动打开。点面板右上角的叉或面板外面收起；有新版本时图标前面多一个绿色标记（标记还没有在平板上试过） |
+| ✅ | 安装与开机 | 安装在平板上完成，装好以后不用电脑就能开机进 macOS。输完密码约 6 秒进桌面，之后约一分钟里各个程序陆续启动，会慢一些。安装时自己设账户、选语言和地区，以及只装 macOS，是 [@Dimerry](https://github.com/Dimerry) 在自己的平板上试过的，项目的平板上没有试过 |
 | ✅ | Mac & Android 双系统 | 开机先出现选择页，可以选 macOS、安卓或“安装与更新”，点屏幕或者按键；两边的数据互不影响。“恢复安卓”只在虚拟机里走通过。见[关于 Mac & Android 双系统](#关于-mac--android-双系统) |
 | ✅ | 在平板上更新 | 平板自己从本仓库下载新版本并更新，不用电脑，文件和设置都保留。见[关于更新](#关于更新) |
-| 🟡 | Apple 账户 | 从 0.2.6 起能登录，iCloud 云盘（包括“桌面与文稿文件夹”）能同步，App Store 能下载，“查找”能用，重启后账户还在（机主在一台平板上确认）。“桌面与文稿文件夹”的开关万一显示关，实际也在同步，不要去点它（最近四次启动都显示正确）；登录后“查找”里没有平板的话重启一次。iMessage 和 FaceTime 没有试过。0.1.20 和更早的版本登录不了：输完验证码后提示无法联系服务器 |
+| 🟡 | Apple 账户 | 能登录，重启后账户还在；iCloud 云盘（包括“桌面与文稿文件夹”）能同步，App Store 能下载，“查找”能用。登录后“查找”里没有平板的话，重启一次。iMessage 和 FaceTime 没有试过。0.1.20 和更早的版本登录不了，输完验证码后提示无法联系服务器，请先更新 |
 | ❌ | Apple 的系统更新、FileVault | 请关闭系统的自动更新 |
 
 ### 显示与输入
@@ -47,7 +47,7 @@
 
 | 状态 | 功能 | 说明 |
 | :---: | --- | --- |
-| ✅ | Wi-Fi | 从系统菜单连接 WPA2 网络，睡眠唤醒后自动重连；WPA3 已写好，没有试过。在有的网络里，同一个 Wi‑Fi 上的别的设备过一阵子会连不上平板（比如 SSH），平板自己上网不受影响 |
+| ✅ | Wi-Fi | 从系统菜单连接 WPA2 网络，开机和睡眠唤醒后自动连上存过的网络；WPA3 已写好，没有试过。从 0.2.6 起每台平板用自己的 Wi‑Fi 地址，同一个网络里可以有几台；从旧版更新上来，这个地址会变一次，路由器上按它设过固定 IP 或白名单的要改一下。在有的网络里，同一个 Wi‑Fi 上的别的设备过一阵子会连不上平板（比如 SSH），平板自己上网不受影响 |
 | ✅ | 蓝牙 | 能发现和连接设备；配对在重启后是否保留还没有确认 |
 | ✅ | 隔空投送 | 能搜到设备、能接收照片和视频；一次收到几个时，要在“照片”里再点一下“导入所有新项目”。从平板往外发还没有确认 |
 | ❌ | USB-C 外设 | 数据口现在只向电脑输出启动日志，不能接键鼠、U 盘和扩展坞 |
@@ -56,8 +56,9 @@
 
 | 状态 | 功能 | 说明 |
 | :---: | --- | --- |
-| ✅ | 电池与充电 | 显示电量和功率。小米充电器和支持 PPS 的 PD 充电器插上就快充：小米 33 W 的实测约 23 W，67 W 的充进电池约 45 W；别的牌子还没有试过。电池或接口太热、合盖睡眠时，电流会降到约 2 A。不想快充就运行 `sudo sysctl kern.fastcharge=0`，到重启为止，这时是普通充电，约 15 到 18 W。0.1.20 的快充停不下来，请更新后再用 |
-| 🟡 | 睡眠与唤醒 | 合盖或按电源键睡眠，开盖或按电源键唤醒，唤醒后要输密码；睡很久以后的唤醒还在观察 |
+| ✅ | 电池与充电 | 显示电量和功率；普通充电约 15 到 18 W |
+| ✅ | 快充 | 默认打开，小米充电器和支持 PPS 的 PD 充电器插上就用。发布前的测试版上实测：小米 33 W 的约 23 W，67 W 的充进电池约 45 W。电池到 45 °C、接口太热或合盖睡眠时，电流会降到约 2 A。别的牌子还没有试过，第一次用时请看着点；macOS 卡死时平板不会自己降电流，只剩充电固件的保护。不想快充，在“终端”里运行 `sudo sysctl kern.fastcharge=0`，到重启为止。在 0.1.20 上打开过快充的，关掉开关停不下来，请拔掉充电器再更新 |
+| 🟡 | 睡眠与唤醒 | 合盖或按电源键睡眠，开盖或按电源键唤醒，唤醒后要输密码。刚睡下就唤醒时，要等锁屏准备好才亮屏，最多约 5 秒；睡很久以后的唤醒还在观察 |
 | ✅ | 温度保护 | 过热时自动降频 |
 | 🟡 | 低电量模式 | 已写好，没有试过 |
 
@@ -70,6 +71,18 @@
 | 🟡 | 视频 | 只有软件解码，在线视频会占用较多处理器 |
 | ❌ | 摄像头、手电筒 | |
 
+## 已知问题
+
+| 问题 | 现在的情况 |
+| --- | --- |
+| 8 GB 内存的平板，用 0.2.6 或更早的安装包装好后卡在苹果标志 | 0.3.0 修好了，华星屏和天马屏都要用它。已经卡住的不用重装：在开机的选择页点“安装与更新”，再点“检查更新”；或者[用电脑更新](docs/INSTALL.md#更新)，点“更新 macOS”，不要点“重新安装” |
+| 开机后日期不对 | 没有联网时日期是错的（项目的平板上每次都从 12 月 24 日开始），连上网自动改正 |
+| 连不上要用户名和密码的 Wi‑Fi（802.1X，常见于学校和公司） | 还不支持，安装程序和 macOS 里都一样，可以改用手机热点（[#12](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/issues/12)） |
+| 连接 SMB 网络存储失败 | 有人反映，原因还没有查（[#15](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/issues/15)） |
+| 屏幕键盘的大写锁定点了马上弹回 | 有人反映，还没有查；可以先用 shift 打大写（[#19](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/issues/19)） |
+
+遇到别的问题，欢迎提 [Issue](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/issues)，写上内存、容量、屏幕和版本号。
+
 ## 支持的机型
 
 小米平板 6 Pro 有几种内存、存储和屏幕。安装程序在安装和更新之前会自己检测平板，有对应的版本才继续；没有就提示，什么都不写。
@@ -77,15 +90,17 @@
 | 内存 | 存储 | 屏幕 | 状态 |
 | --- | --- | --- | --- |
 | 12 GB | 256 GB | 华星屏 | ✅ 项目自己的平板，实机测试 |
-| 12 GB | 其他容量 | 华星屏 | 🟡 **社区适配** |
+| 12 GB | 其他容量 | 华星屏 | 🟡 **社区适配**，有人在 512 GB 的平板上装好并能正常开机（[#19](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/issues/19)） |
 | 12 GB | 不限 | 天马屏 | 🟡 **社区适配**，[@ClozyA](https://github.com/ClozyA) 的 512 GB 平板用自己改的 0.1.7 进过桌面 |
-| 8 GB | 不限 | 天马屏 | 🟡 **社区适配**，[@Dimerry](https://github.com/Dimerry) 在自己的 128 GB 平板上用过自己构建的镜像。安装包从 0.1.20 起带 8 GB 版本 |
-| 8 GB | 不限 | 华星屏 | 🟡 **社区适配**，[@qyxxw998](https://github.com/qyxxw998) 的 256 GB 平板走到了下载快完成的时候，还没有确认进过桌面。另一台 128 GB 平板用 [0.1.20 和 0.2.6 社区修改版](reports/ram-starts.md#8-gb-华星屏社区实测)进了桌面。后者报告约 6.877 GiB 内存，实验布局仅在这一台上验证过启动。安装包从 0.1.20 起带 8 GB 版本 |
+| 8 GB | 不限 | 天马屏 | 🟡 **社区适配**，要用 0.3.0 或更新的安装包。一台 128 GB 的（HyperOS 3.0.7）用 0.1.20 装好后卡在苹果标志，更新到 0.3.0 以后[进了桌面](reports/ram-starts.md#8-gb-天马屏0120-装好后卡在苹果标志)；[@Dimerry](https://github.com/Dimerry) 自己的 128 GB 平板用以前的版本就能进 macOS |
+| 8 GB | 不限 | 华星屏 | 🟡 **社区适配**，要用 0.3.0 或更新的安装包，0.3.0 还没有在这种平板上试过。两台 128 GB 的用 0.1.20 装好后都卡在苹果标志（[#17](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/issues/17)、[#18](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/pull/18)）；[@Cocoeasy](https://github.com/Cocoeasy) 查到了原因，自己的平板用带同一个修复的 0.1.20 [进了桌面](reports/ram-starts.md#8-gb-华星屏社区实测)；另一台用自己编译的、带这个修复的安装包，进度条越过了原来卡住的位置，有没有进桌面还在等消息。[@qyxxw998](https://github.com/qyxxw998) 的 256 GB 平板也没有确认进过桌面 |
 | 其他内存、没见过的屏幕 | | | ❌ 安装程序会提示并停下 |
 
-**社区适配**的意思是：由贡献者按自己的平板写成，项目作者没有这种平板，没有测试过。可能有功能不正常，也可能进不了 macOS。安装程序会先说明，由你决定要不要继续。请先备份，准备好小米的官方线刷包；试过以后欢迎提 Issue 说说结果。
+**社区适配**的意思是：由贡献者按自己的平板写成，项目作者没有这种平板，没有测试过。可能有功能不正常，也可能进不了 macOS。安装程序会先说明，由你决定要不要继续。安装会清空平板，请先备份，准备好小米的官方线刷包；试过以后欢迎提 Issue 说说结果。
 
 0.1.7 和更早的安装包没有这个检测，只适合 12 GB 华星屏。
+
+8 GB 的[低位内存试验](docs/BUILD.md#8-gb-低位内存试验)默认关闭，不是 0.3.0 的启动修复。1,055 MiB 是试验中交给系统的低位页总量，不是实测净增量。固件或 DMA 仍可能使用这些页，有数据损坏风险。
 
 ## 安装
 
@@ -99,11 +114,11 @@
 
 ### 准备
 
-- 小米平板 6 Pro（`liuqin`，23046RP50C），已解锁 Bootloader；内存和屏幕见[支持的机型](#支持的机型)
+- 小米平板 6 Pro（`liuqin`，23046RP50C），已解锁 Bootloader；内存和屏幕见[支持的机型](#支持的机型)，8 GB 内存的要用 0.3.0 或更新的安装包
 - 一台装有 Google [Platform-Tools](https://developer.android.com/tools/releases/platform-tools)（`fastboot`）的电脑，Windows、macOS 或 Linux 都可以；一根 USB-C 数据线
 - 能上网的 Wi‑Fi：平板从 Apple 的服务器下载约 14 GB 系统文件
 - 充电器；先备份平板上的全部数据，安装会清空它
-- 安装包 [`installer.img`](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/latest/download/installer.img)（约 104 MB），在本仓库的[最新 Release](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/latest) 里；校验值在同一页的 [`installer.json`](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/latest/download/installer.json)
+- 安装包 [`installer.img`](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/latest/download/installer.img)（约 110 MB），在本仓库的[最新 Release](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/latest) 里；校验值在同一页的 [`installer.json`](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/latest/download/installer.json)
 
 ### 步骤
 
@@ -125,7 +140,7 @@
 
 每一页怎么点、会写哪些分区、出错时怎么办，都在[安装说明](docs/INSTALL.md)。
 
-开发者自己构建和仓库结构见[构建说明](docs/BUILD.md)。
+开发者自己构建和仓库结构见[构建说明](docs/BUILD.md)。平板是用安装程序装的，又想换上自己构建的启动镜像，要先[读回平板上的数据种子](docs/SEED-READBACK.md)，否则镜像认不出原来的数据。用安装程序安装和更新的不用管这个。
 
 ## 关于 Mac & Android 双系统
 
@@ -157,9 +172,9 @@ macOS 和安卓装在同一台平板里，各用各的空间，每次开机选�
 
 **从 macOS 里更新**（0.1.3 或更新的版本）
 
-1. 点开菜单栏的 MiPadTools（从 0.2.6 起，有新版本时它前面有一个绿色标记）。有新版本时，标题旁边的版本号会变成“↑ 新版本号”；想马上查，点它右上角的 ⋯，再点“检查更新”
+1. 点开菜单栏的 MiPadTools。有新版本时，它的图标前面有一个绿色标记（从 0.2.6 起），面板里标题旁边的版本号会变成“↑ 新版本号”；想马上查，点它右上角的 ⋯，再点“检查更新”
 2. 点“↑ 新版本号”，会打开更新说明的窗口。右下角有“重启并更新”，点它并确认，平板会直接打开更新页。已经是最新版本时没有这个按钮；面板上的“重启到 Fastboot”是用电脑刷机时用的，不是更新
-3. 连上 Wi‑Fi，点“下载并更新”，约 104 MB，下载完会接着更新；如果停在“你想做什么？”这一页，点“更新 macOS”
+3. 连上 Wi‑Fi，点“下载并更新”，约 110 MB，下载完会接着更新；如果停在“你想做什么？”这一页，点“更新 macOS”
 4. 显示“更新好了”以后点“重新启动”，在选择页进 macOS
 
 **从选择页更新**：重新启动，点“安装与更新”（或按**电源键**），再点“检查更新”，后面和上面的第 3、4 步一样。进不了 macOS 时也可以这样更新。
@@ -185,8 +200,9 @@ macOS 自己的“软件更新”装不上，请在系统设置里关掉自动�
 
 | 日期 | 变化 |
 | --- | --- |
+| 2026-12-30 | [0.3.0](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/tag/0.3.0)：修好 8 GB 内存的平板装好后卡在苹果标志。12 GB 的平板没有功能变化 |
 | 2026-12-30 | [0.2.6](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/tag/0.2.6)：可以登录 Apple 账户，iCloud 云盘、App Store 和“查找”都能用。快充默认打开，太热、合盖或关掉开关时会停下来。每台平板用自己的 Wi‑Fi 地址，开机后更稳定地自动连上。开机只显示桌面，不再打开上次的访达窗口。MiPadTools 可以点叉或点旁边收起，有新版本时菜单栏显示绿色标记，去掉了鼠标和触控板反向 |
-| 2026-12-30 | [0.1.20](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/tag/0.1.20)：输完密码不再黑屏，从登录到壁纸画好由约 23 秒缩短到约 6 秒；忙的时候内存跑得更快。可以在系统设置里改用户名和密码，登录页有屏幕键盘。安装程序会自动检测机型，支持社区适配的 8 GB 内存和天马屏，安装时可以自己设账户、语言和地区，或者只装 macOS |
+| 2026-12-30 | [0.1.20](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/tag/0.1.20)：输完密码不再黑屏，从登录到壁纸画好由约 23 秒缩短到约 6 秒；忙的时候内存跑得更快。睡眠唤醒后自动重连 Wi‑Fi，亮屏时直接是锁屏，不会先露出桌面。可以在系统设置里改用户名和密码，登录页有屏幕键盘。安装程序会自动检测机型，支持社区适配的 8 GB 内存和天马屏，安装时可以自己设账户、语言和地区，或者只装 macOS |
 | 2026-12-28 | [0.1.7](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/tag/0.1.7)：修好安装程序里 Wi‑Fi 识别不全、macOS 里搜不到手机热点的问题 |
 | 2026-12-28 | [0.1.6](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/tag/0.1.6)：没有活动时隐藏灵动岛的黑胶囊；让出 HyperOS 3 底层固件占用的内存 |
 | 2026-12-28 | [0.1.5](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos/releases/tag/0.1.5)：进 macOS 后也能搜到 2.4 GHz 的 12、13 频道的 Wi‑Fi |
@@ -218,7 +234,7 @@ macOS 自己的“软件更新”装不上，请在系统设置里关掉自动�
 | [UniXNU/UniXNU-sheng](https://github.com/UniXNU/UniXNU-sheng) | 小米平板 6S Pro 的移植，音频、电池、Wi-Fi 接口等许多部分以它为底 |
 | [Dimerry/UniXNU-liuqin](https://github.com/Dimerry/UniXNU-liuqin) | 小米平板 6 Pro 的移植，本仓库从它开始 |
 | [jcs66/UniXNU-liuqin-ipados27](https://github.com/jcs66/UniXNU-liuqin-ipados27) | 同型号平板的移植：存储、USB、Wi-Fi 底层和睡眠唤醒的实机参数 |
-| [Dimerry](https://github.com/Dimerry)、[ClozyA](https://github.com/ClozyA)、[qyxxw998](https://github.com/qyxxw998) | 本仓库的社区适配：8 GB 内存的布局、天马屏、其他容量；安装时自己设置账户、语言和地区，以及只装 macOS（Dimerry） |
+| [Dimerry](https://github.com/Dimerry)、[ClozyA](https://github.com/ClozyA)、[qyxxw998](https://github.com/qyxxw998)、[Cocoeasy](https://github.com/Cocoeasy) | 本仓库的社区适配：8 GB 内存的布局、天马屏、其他容量；找到并修复 8 GB 华星屏卡在苹果标志的原因（Cocoeasy）；安装时自己设置账户、语言和地区，以及只装 macOS（Dimerry） |
 | [1696108518/UniXNU-liuqin-ipados27](https://github.com/1696108518/UniXNU-liuqin-ipados27) | 同型号平板的移植：12 GB 型号的内存布局 |
 | [verssionhack/unixnu-liuqin](https://github.com/verssionhack/unixnu-liuqin) | 同型号平板的移植，参考了它的实机结果 |
 | [yzddmr6/onepluspad-2pro-macos](https://github.com/yzddmr6/onepluspad-2pro-macos) | 一加平板 2 Pro 的移植：TurnipMetal 显卡驱动、弹出式屏幕键盘、内存和睡眠的做法，以及在平板上安装和更新的方式。本页的结构也参照它的首页 |
